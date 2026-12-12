@@ -79,6 +79,7 @@
         "yiisoft/yii-runner-http": "^3.2.1",
         "yiisoft/yii-runner-rapira": "@dev",
         "yiisoft/yii-runner-roadrunner": "^4.0.0"
+        "yiisoft/yii-runner-swoole": "dev-master"
     },
     "require-dev": {
         "vlucas/phpdotenv": "^5.6.3",
@@ -116,6 +117,9 @@
         "config-plugin-file": "config/configuration.php"
     },
     "config": {
+        "platform": {
+            "ext-swoole": "6.2.3"
+        },
         "sort-packages": true,
         "bump-after-update": true,
         "allow-plugins": {
