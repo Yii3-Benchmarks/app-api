@@ -108,9 +108,12 @@ Version pins should be refreshed from upstream releases when updating the benchm
 Swoole uses process mode with 20 persistent worker processes and recycles each after 10,000 requests. Each worker
 boots Yii after forking and resets container state after every request. Coroutine request handling
 and HTTP compression are disabled, so requests do not concurrently share a Yii container or PDO
-connection. `worker-swoole.php` and `src/SwooleRequestFactory.php` provide the adapter for the
-benchmark's GET endpoints; this is not a general-purpose upload-capable Swoole runner. The shared
-CLI PHP time limit is not a wall-clock request deadline; Swoole's 30-second `max_wait_time` bounds
+connection. [Yii's Swoole runner](https://github.com/yiisoft/yii-runner-swoole) handles the worker lifecycle
+and HTTP conversion. `worker-swoole.php` supplies the benchmark settings. Composer uses the Swoole version
+from the Docker image as its target platform so all runtimes can share the same vendor directory.
+Only the Swoole runtime loads the native extension.
+
+The shared CLI PHP time limit is not a wall-clock request deadline. Swoole's 30-second `max_wait_time` bounds
 worker shutdown, and idle connections are checked every 30 seconds with a 60-second idle limit.
 
 Run only the Swoole benchmarks with:
